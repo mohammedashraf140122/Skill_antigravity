@@ -21,7 +21,7 @@ By default this copies the `smart-router` skill and all 192 skills into both glo
 
 - All 192 skills are installed, so Gemini can match any of them by description. The `smart-router` skill is the brain: at the start of a task it understands the goal, stack and stage, picks every skill the task needs (one, several or many, including any skill that could improve the result), reads only those from disk with `load.sh`, states the plan and one alternative before loading, and chains the skills in order.
 - Everything is local. The router's `load.sh` reads from the vendored copies, never from the network. Each skill is pinned to the commit recorded in the manifest, so nothing changes under you without a deliberate update. The selection and review limits are documented in `SELECTION.md`.
-- Token cost: with all 192 installed, Gemini sees 192 names and descriptions in context (roughly 16k tokens). If you want the low-token setup instead, run `bash ./install.sh --smart`: only the router is registered (about 70 tokens of always-loaded text) and it loads the other 192 skills on demand. In that mode, keep this project folder; the router reads skills from it.
+- Token cost: with all 192 skills installed, Gemini sees 192 names and descriptions in context (roughly 16k tokens). If you want the low-token setup instead, run `bash ./install.sh --smart`: only the router is registered (about 70 tokens of always-loaded text) and it loads the other 192 skills on demand. In that mode, keep this project folder; the router reads skills from it.
 
 ## Requirements
 
@@ -38,14 +38,14 @@ bash ./install.sh --all --project  # into ./.agents/skills, shared by both tools
 bash ./install.sh --list           # list bundles
 ```
 
-Options: `--force` overwrites an installed skill, `--dry-run` previews without changing anything, and `--prune-managed` removes stale skill folders owned by this library that are not selected. Pruning leaves unrelated skills alone. For a safe migration from the previous 200-skill release to the low-token router setup, run `bash ./install.sh --smart --force --prune-managed`. The router then reads the 192 current skills from this checkout, so keep this folder.
+Options: `--force` overwrites a skill, `--dry-run` previews without changing anything, and `--prune-managed` removes stale skill folders owned by this library that are not selected. Pruning leaves unrelated skills alone. For a safe migration from the previous 200-skill release to the low-token router setup, run `bash ./install.sh --smart --force --prune-managed`. The router then reads the 192 current skills from this checkout, so keep this folder.
 
 The installer validates every selected skill before changing any destination. If a selected vendored skill is missing or incomplete, it exits before installing.
 
 Run the offline installer and router integration checks with `bash ./tests/test-install.sh`.
 Validate all skill manifests, bundles, source records, and license files with `python ./tests/test-manifest.py`.
 
-GitHub Actions runs the integration tests, ShellCheck, and manifest/license validation on every push and pull request. Dependabot checks the pinned workflow action monthly.
+GitHub Actions runs the integration tests, ShellCheck, and manifest/license validation on every push and pull request. Dependabot checks pinned GitHub Actions weekly, on Mondays.
 
 ## Bundles
 
