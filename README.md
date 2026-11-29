@@ -1,7 +1,6 @@
 # Gemini CLI & Antigravity Skills
 
 [![CI](https://github.com/mohammedashraf140122/Skill_antigravity/actions/workflows/ci.yml/badge.svg)](https://github.com/mohammedashraf140122/Skill_antigravity/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/mohammedashraf140122/Skill_antigravity/actions/workflows/codeql.yml/badge.svg)](https://github.com/mohammedashraf140122/Skill_antigravity/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/mohammedashraf140122/Skill_antigravity)](https://github.com/mohammedashraf140122/Skill_antigravity/stargazers)
 
@@ -65,7 +64,7 @@ The full install makes every skill available for automatic selection. The low-co
 
 ## Checks and repository security
 
-GitHub Actions runs the installer integration checks on Linux and Windows, validates the skill catalog and license records, and runs ShellCheck. CodeQL scans the Python code on pull requests, pushes to `main`, and a weekly schedule. Dependabot checks pinned GitHub Actions weekly.
+GitHub Actions runs the installer integration checks on Linux and Windows, validates the skill catalog and license records, and runs ShellCheck. CodeQL scanning uses GitHub's repository-level default setup. Dependabot checks pinned GitHub Actions weekly.
 
 To run the checks locally:
 
