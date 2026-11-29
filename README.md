@@ -1,16 +1,19 @@
-# Skill_GoogleAi
+# Gemini CLI & Antigravity Skills
+
+[![CI](https://github.com/mohammedashraf140122/Skill_antigravity/actions/workflows/ci.yml/badge.svg)](https://github.com/mohammedashraf140122/Skill_antigravity/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A self-contained library of 192 curated agent skills for Gemini CLI and Antigravity, plus one smart router that picks the right skills for the task. One command installs everything. Nothing downloads at install time or at runtime: all 192 skills ship inside this repo, vendored in `skills/`.
 
 ## Quick start
 
 ```bash
-unzip Skill_GoogleAi.zip
-cd Skill_GoogleAi
+git clone https://github.com/mohammedashraf140122/Skill_antigravity.git
+cd Skill_antigravity
 bash ./install.sh
 ```
 
-Already have it cloned from https://github.com/mohammedashraf140122/Skill_GoogleAi? Run the same `bash ./install.sh` inside that folder.
+Already have it cloned from https://github.com/mohammedashraf140122/Skill_antigravity? Run the same `bash ./install.sh` inside that folder.
 
 By default this copies the `smart-router` skill and all 192 skills into both global locations: `~/.gemini/skills` for Gemini CLI and `~/.gemini/config/skills` for Antigravity. Use `--project` to install once into `.agents/skills`, which both tools discover in the current project. Run `/skills reload` or start a new conversation in either CLI; in Antigravity App/IDE, check the Customizations menu. Gemini asks before activating a skill.
 
@@ -35,11 +38,14 @@ bash ./install.sh --all --project  # into ./.agents/skills, shared by both tools
 bash ./install.sh --list           # list bundles
 ```
 
-Options: `--force` overwrites an installed skill, `--dry-run` previews without changing anything. The install is all-or-nothing: if any vendored skill is missing or incomplete, nothing is installed and the installer exits with an error.
+Options: `--force` overwrites an installed skill, `--dry-run` previews without changing anything, and `--prune-managed` removes stale skill folders owned by this library that are not selected. Pruning leaves unrelated skills alone. For a safe migration from the previous 200-skill release to the low-token router setup, run `bash ./install.sh --smart --force --prune-managed`. The router then reads the 192 current skills from this checkout, so keep this folder.
+
+The installer validates every selected skill before changing any destination. If a selected vendored skill is missing or incomplete, it exits before installing.
 
 Run the offline installer and router integration checks with `bash ./tests/test-install.sh`.
+Validate all skill manifests, bundles, source records, and license files with `python ./tests/test-manifest.py`.
 
-GitHub Actions runs these integration checks and ShellCheck on every push and pull request.
+GitHub Actions runs the integration tests, ShellCheck, and manifest/license validation on every push and pull request. Dependabot checks the pinned workflow action monthly.
 
 ## Bundles
 
@@ -49,7 +55,7 @@ Per domain: frontend, backend, architecture, uiux, a11y, research, data, browser
 
 Two parts, kept separate:
 
-- **This project** (installer, router, scripts, indexes, README, packaging) is under the MIT License, copyright Mohammed Ashraf — see `LICENSE`.
+- **This project** (installer, router, tests, indexes, manifests, GitHub automation/templates, and project documentation) is under the MIT License, copyright Mohammed Ashraf — see `LICENSE`.
 - **Each vendored skill** stays under its original author's license, untouched. Every `skills/<id>/` folder contains its license file and a `SOURCE.txt` with the source repo and pinned commit. `ATTRIBUTION.md` lists every skill with its source repo, pinned commit and license.
 
 Only skills whose license permits redistribution are vendored; every skill folder contains its license file. Eight candidates from the original 200-skill selection were excluded because their sources declare no license (7 skills) or their terms do not allow redistribution (figma-implement-design, under Figma Developer Terms). They are listed with reasons in `THIRD_PARTY.md`. See `ATTRIBUTION.md` and `manifest.tsv` for exact per-skill data.
