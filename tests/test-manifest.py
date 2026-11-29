@@ -12,6 +12,7 @@ SKILLS = ROOT / "skills"
 MANIFEST_TSV = ROOT / "manifest.tsv"
 MANIFEST_JSON = ROOT / "manifest.json"
 LEGACY_IDS = ROOT / "legacy" / "removed-skill-ids.txt"
+SKILLS_CLI_CONFIG = ROOT / "skills.sh.json"
 
 
 def fail(message: str) -> None:
@@ -31,6 +32,17 @@ if len(ids) != len(id_set):
     fail("manifest.tsv contains duplicate skill IDs")
 if not ids:
     fail("manifest.tsv is empty")
+
+skills_cli_config = json.loads(SKILLS_CLI_CONFIG.read_text(encoding="utf-8"))
+if skills_cli_config.get("paths") != ["./router"]:
+    fail("skills.sh.json must register ./router for direct Skills CLI installs")
+router_skill = ROOT / "router" / "SKILL.md"
+if not router_skill.is_file():
+    fail("Skills CLI router path is missing router/SKILL.md")
+router_text = router_skill.read_text(encoding="utf-8")
+router_frontmatter = re.match(r"\A---\s*\n(.*?)\n---(?:\s|\n)", router_text, re.DOTALL)
+if not router_frontmatter or not re.search(r"(?m)^name:\s*['\"]?smart-router(?:['\"]|\s|$)", router_frontmatter.group(1)):
+    fail("router/SKILL.md has invalid smart-router frontmatter")
 
 json_records = json.loads(MANIFEST_JSON.read_text(encoding="utf-8"))
 json_by_id = {row["id"]: row for row in json_records}
@@ -89,3 +101,4 @@ if any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", item) for item in legacy_id
     fail("legacy removed-skill list contains an invalid ID")
 
 print(f"PASS: {len(ids)} skills, {len(list((ROOT / 'bundles').glob('*.txt')))} bundles, manifests and source licenses are consistent")
+

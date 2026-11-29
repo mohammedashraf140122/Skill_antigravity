@@ -4,9 +4,23 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/mohammedashraf140122/Skill_antigravity)](https://github.com/mohammedashraf140122/Skill_antigravity/stargazers)
 
-**192 curated agent skills plus a smart router** for Gemini CLI and Antigravity. Install the complete library in one step, or choose only the skills you need. The skills are included in this repository, so installation and use do not fetch third-party code.
+**192 curated agent skills plus a smart router** for Gemini CLI and Antigravity. Install the complete library in one step, or choose only the skills you need. Every skill is vendored in this repository; installers do not fetch code from the original skill authors' repositories.
 
-## Install everything
+## Install directly from GitHub
+
+Use the Skills CLI to install the library from GitHub without manually cloning the repository. This command installs the router and all 192 skills globally for Gemini CLI and Antigravity:
+
+```powershell
+npx skills add mohammedashraf140122/Skill_antigravity --skill "*" -a gemini-cli -a antigravity -g -y
+```
+
+To install only one skill, replace `"*"` with its ID, for example `react-expert`. Browse available IDs in the [full catalog](CATALOG.md). The CLI fetches this public repository for you; it does not download each skill's original upstream repository.
+
+After installation, run `/skills reload` in either CLI or start a new conversation. For Antigravity App/IDE, check **Customizations**.
+
+## Install the complete repository
+
+Use the bundled Bash installer when you want its offline, project-scoped, bundle, or low-context `--smart` options.
 
 ### Windows PowerShell
 
@@ -24,7 +38,7 @@ git clone --depth 1 https://github.com/mohammedashraf140122/Skill_antigravity.gi
 
 The default install copies the smart router and all 192 skills into the user skill folders for both tools. In Gemini CLI, run `/skills reload` or open a new conversation. In Antigravity, open a new conversation or check **Customizations** in the app.
 
-No npm command is needed: this project is a self-contained Bash installer, not an npm package. For an existing installation, add `--force` to `install.sh` to update the installed copies.
+The Skills CLI is the shortest option for installing directly from GitHub. The Bash installer below is useful for custom install modes. For an existing Bash installation, add `--force` to update the installed copies.
 
 ## Explore the skills
 
@@ -59,7 +73,7 @@ The full install makes every skill available for automatic selection. The low-co
 
 - **192 skills** across accessibility, architecture, AWS, backend, browser automation, data, databases, DevOps, frontend, research, security, testing, UI/UX, and workflow.
 - **Smart router** that matches a task to relevant skills and loads their instructions on demand.
-- **Offline installation** from vendored files. No install-time downloads, runtime network calls, Node.js, or Python packages.
+- **Offline Bash installation** from vendored files. It needs no network after the repository has been cloned or downloaded. The optional Skills CLI route fetches this repository from GitHub.
 - **Source and license records** for every vendored skill in `CATALOG.md`, `manifest.tsv`, `ATTRIBUTION.md`, and each skill folder.
 
 ## Checks and repository security
