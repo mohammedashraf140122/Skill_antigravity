@@ -65,3 +65,4 @@ Only skills whose license permits redistribution are vendored; every skill folde
 - How the skills were chosen and what was and was not reviewed: `SELECTION.md`. Security notes: `SECURITY.md`.
 - All 192 skills were vendored from their original repos at the pinned commits and verified complete (192/192 SKILL.md present, license file attached to each).
 - The installer never closes or restarts either tool. With `--project`, Gemini CLI requires the workspace to be trusted before it discovers workspace skills.
+CI also runs the installer and manifest checks on Windows with Git Bash. See [Releasing](RELEASING.md), [the changelog](CHANGELOG.md), and [vendored skill maintenance](VENDOR-MAINTENANCE.md) for release and update procedures.
