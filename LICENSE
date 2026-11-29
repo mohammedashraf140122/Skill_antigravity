@@ -1,11 +1,15 @@
 MIT License
 
+This license applies only to original project-authored files. Vendored skills
+under `skills/` are excluded and remain under their respective licenses; see
+`ATTRIBUTION.md`, each skill's license file, and `THIRD_PARTY.md`.
+
 Copyright (c) 2026 Mohammed Ashraf (https://github.com/mohammedashraf140122)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this project's own files (the installer, the smart-router skill, the
-scripts, the indexes and manifests, the README and the packaging; the
-"Software"), to deal in the Software without restriction, including without
+of this project's original files (the installer, smart-router, tests,
+indexes, manifests, GitHub workflows and templates, and project documentation;
+the "Software"), to deal in the Software without restriction, including without
 limitation the rights to use, copy, modify, merge, publish, distribute,
 sublicense, and/or sell copies of the Software, and to permit persons to
 whom the Software is furnished to do so, subject to the following

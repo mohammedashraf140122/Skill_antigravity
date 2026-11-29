@@ -6,6 +6,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILLS_DIR="$ROOT/skills"
+MANIFEST="$ROOT/manifest.tsv"
+LEGACY_IDS="$ROOT/legacy/removed-skill-ids.txt"
 
 usage() {
 cat <<'EOF'
@@ -23,6 +25,7 @@ Selection (default: --all):
 Options:
   --project       install into the current project (.agents/skills), shared by both tools
   --force         overwrite a skill that is already installed
+  --prune-managed remove old skills from this library that are not selected
   --dry-run       show what would be installed, change nothing
   --list          list bundles and exit
 EOF
@@ -37,7 +40,7 @@ case "${1:-}" in -h|--help) usage; exit 0;; esac
 [ -d "$SKILLS_DIR" ] || { echo "skills/ folder missing; the library is incomplete. Re-download the project." >&2; exit 1; }
 [ -f "$ROOT/router/SKILL.md" ] || { echo "router/ folder missing; the library is incomplete. Re-download the project." >&2; exit 1; }
 
-IDS=(); PROJECT=0; FORCE=0; DRY=0; SMART=0
+IDS=(); PROJECT=0; FORCE=0; DRY=0; SMART=0; PRUNE_MANAGED=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --smart)   SMART=1; shift;;
@@ -49,10 +52,13 @@ while [ $# -gt 0 ]; do
     --all)     shift;;
     --project) PROJECT=1; shift;;
     --force)   FORCE=1; shift;;
+    --prune-managed) PRUNE_MANAGED=1; shift;;
     --dry-run) DRY=1; shift;;
     *) echo "Unknown option: $1" >&2; usage; exit 1;;
   esac
 done
+[ "$PRUNE_MANAGED" = 0 ] || [ -f "$MANIFEST" ] || { echo "manifest.tsv missing; cannot safely prune." >&2; exit 1; }
+[ "$PRUNE_MANAGED" = 0 ] || [ -f "$LEGACY_IDS" ] || { echo "legacy skill list missing; cannot safely prune." >&2; exit 1; }
 if [ "$SMART" = 0 ] && [ ${#IDS[@]} -eq 0 ]; then # default: all 192
   while IFS= read -r l; do [ -n "$l" ] && IDS+=("$l"); done <"$ROOT/bundles/all.txt"
 fi
@@ -64,6 +70,25 @@ for i in "${IDS[@]:-}"; do
   [[ "$i" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "Invalid skill id: $i" >&2; exit 1; }
   [ -z "${SEEN[$i]:-}" ] && { SEEN[$i]=1; UNIQ+=("$i"); }
 done
+
+# Build the allowlist of skill IDs this project has installed, including the
+# eight IDs from its previous 200-skill release. Pruning never touches any
+# other directory in the destination.
+MANAGED_IDS=()
+if [ "$PRUNE_MANAGED" = 1 ]; then
+  declare -A MANAGED_SEEN=()
+  while IFS=$'\t' read -r id rest; do
+    [ "$id" = "id" ] && continue
+    [ -n "$id" ] || continue
+    [[ "$id" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "Invalid id in manifest: $id" >&2; exit 1; }
+    if [ -z "${MANAGED_SEEN[$id]:-}" ]; then MANAGED_SEEN[$id]=1; MANAGED_IDS+=("$id"); fi
+  done < "$MANIFEST"
+  while IFS= read -r id; do
+    [ -n "$id" ] || continue
+    [[ "$id" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "Invalid id in legacy list: $id" >&2; exit 1; }
+    if [ -z "${MANAGED_SEEN[$id]:-}" ]; then MANAGED_SEEN[$id]=1; MANAGED_IDS+=("$id"); fi
+  done < "$LEGACY_IDS"
+fi
 
 # Verify the vendored copies BEFORE copying anything. All-or-nothing: if any
 # skill is missing or incomplete, install nothing and fail loudly.
@@ -80,7 +105,7 @@ else
   # Gemini CLI and Antigravity use separate global skill directories.
   DESTS=("$HOME/.gemini/skills" "$HOME/.gemini/config/skills")
 fi
-ok=0; skipped=0
+ok=0; skipped=0; pruned=0
 
 install_dir() { # src dest name
   if [ -d "$2/$3" ] && [ -f "$2/$3/SKILL.md" ] && [ "$FORCE" = 0 ]; then echo "- $3: already installed (use --force)"; return 1; fi
@@ -95,6 +120,20 @@ install_dir() { # src dest name
 for DEST in "${DESTS[@]}"; do
   if [ "$DRY" = 0 ]; then
     mkdir -p "$DEST" 2>/dev/null || { echo "! cannot create $DEST. Check permissions, or use --project to install into the current folder." >&2; exit 3; }
+  fi
+  if [ "$PRUNE_MANAGED" = 1 ]; then
+    for id in "${MANAGED_IDS[@]:-}"; do
+      [ -n "$id" ] || continue
+      [ -z "${SEEN[$id]:-}" ] || continue
+      stale="$DEST/$id"
+      if [ -d "$stale" ] && [ -f "$stale/SKILL.md" ]; then
+        if [ "$DRY" = 1 ]; then echo "would remove stale managed skill $stale"; pruned=$((pruned+1))
+        else
+          if ! rm -rf -- "$stale"; then echo "! cannot remove stale managed skill $stale" >&2; exit 3; fi
+          echo "- removed stale managed skill $stale"; pruned=$((pruned+1))
+        fi
+      fi
+    done
   fi
   if install_dir "$ROOT/router" "$DEST" "smart-router"; then ok=$((ok+1)); else
     result=$?
@@ -113,12 +152,13 @@ done
 
 echo
 if [ "$DRY" = 1 ]; then
-  echo "Dry run: $ok would be installed, $skipped skipped."
+  echo "Dry run: $ok would be installed, $skipped skipped, $pruned managed skills would be removed."
   if [ "$PROJECT" = 1 ]; then echo "Target: .agents/skills (shared by Gemini CLI and Antigravity)";
   else echo "Targets: $HOME/.gemini/skills (Gemini CLI) and $HOME/.gemini/config/skills (Antigravity)"; fi
   exit 0
 fi
 echo "Done: $ok installed, $skipped skipped."
+if [ "$PRUNE_MANAGED" = 1 ]; then echo "Managed skills pruned: $pruned"; fi
 if [ "$PROJECT" = 1 ]; then echo "Target: .agents/skills (shared by Gemini CLI and Antigravity)";
 else echo "Targets: $HOME/.gemini/skills (Gemini CLI) and $HOME/.gemini/config/skills (Antigravity)"; fi
 echo "Gemini CLI / Antigravity CLI: run /skills reload or start a new conversation. Antigravity App/IDE: check the Customizations menu."

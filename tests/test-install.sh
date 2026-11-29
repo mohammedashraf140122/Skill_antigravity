@@ -34,6 +34,21 @@ for dest in "$TMP/smart/.gemini/skills" "$TMP/smart/.gemini/config/skills"; do
   [ ! -e "$dest/react-expert/SKILL.md" ] || fail "smart mode copied the full skill"
 done
 
+# Pruning removes only skills owned by this library, including the eight IDs
+# excluded from the current release, while leaving unrelated skills untouched.
+for dest in "$TMP/prune/.gemini/skills" "$TMP/prune/.gemini/config/skills"; do
+  mkdir -p "$dest/react-expert" "$dest/vercel-react-best-practices" "$dest/my-own-skill"
+  touch "$dest/react-expert/SKILL.md" "$dest/vercel-react-best-practices/SKILL.md" "$dest/my-own-skill/SKILL.md"
+done
+HOME="$TMP/prune" bash "$ROOT/install.sh" --smart --prune-managed --force >/dev/null
+for dest in "$TMP/prune/.gemini/skills" "$TMP/prune/.gemini/config/skills"; do
+  assert_file "$dest/smart-router/SKILL.md"
+  assert_file "$dest/smart-router/.library-path"
+  assert_file "$dest/my-own-skill/SKILL.md"
+  [ ! -e "$dest/react-expert" ] || fail "prune retained an old library skill"
+  [ ! -e "$dest/vercel-react-best-practices" ] || fail "prune retained a legacy excluded skill"
+done
+
 # Dry-run must plan all 193 entries at both global destinations without copying.
 dry_run="$(HOME="$TMP/dry-run" bash "$ROOT/install.sh" --dry-run)"
 planned="$(printf '%s\n' "$dry_run" | grep -c '^would install ' || true)"
