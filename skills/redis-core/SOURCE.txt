@@ -1,0 +1,4 @@
+Skill: redis-core
+Source: https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/plugins/redis-development/skills/redis-core
+License: MIT
+License file: LICENSE.source (copied from the source repo at the pinned commit)

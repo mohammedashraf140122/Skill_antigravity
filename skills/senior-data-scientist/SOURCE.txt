@@ -1,0 +1,4 @@
+Skill: senior-data-scientist
+Source: https://github.com/alirezarezvani/claude-skills/tree/ea7b5ab8da93bbba8880152d9ccb8c9979f12252/engineering-team/skills/senior-data-scientist
+License: MIT
+License file: LICENSE.source (copied from the source repo at the pinned commit)

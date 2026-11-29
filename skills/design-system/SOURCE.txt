@@ -1,0 +1,4 @@
+Skill: design-system
+Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/8db36338810d0942567b97ce439affd1619fcf31/.claude/skills/design-system
+License: MIT
+License file: LICENSE.source (copied from the source repo at the pinned commit)

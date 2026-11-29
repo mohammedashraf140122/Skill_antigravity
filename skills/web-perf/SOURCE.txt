@@ -1,0 +1,4 @@
+Skill: web-perf
+Source: https://github.com/cloudflare/skills/tree/ff191de7d903788eceaf516a514ae7d3b56b924a/skills/web-perf
+License: Apache-2.0
+License file: LICENSE.source (copied from the source repo at the pinned commit)

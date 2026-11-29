@@ -1,0 +1,4 @@
+Skill: brainstorming
+Source: https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming
+License: MIT
+License file: LICENSE.source (copied from the source repo at the pinned commit)

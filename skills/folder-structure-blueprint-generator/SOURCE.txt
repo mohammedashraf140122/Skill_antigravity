@@ -1,0 +1,4 @@
+Skill: folder-structure-blueprint-generator
+Source: https://github.com/github/awesome-copilot/tree/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/skills/folder-structure-blueprint-generator
+License: MIT
+License file: LICENSE.source (copied from the source repo at the pinned commit)

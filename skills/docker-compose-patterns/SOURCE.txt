@@ -1,0 +1,4 @@
+Skill: docker-compose-patterns
+Source: https://github.com/docker/skills/tree/5cf37e721e6190622b4dc2d81d4cd7f15933ee9c/skills/docker-compose-patterns
+License: Apache-2.0
+License file: LICENSE.source (copied from the source repo at the pinned commit)

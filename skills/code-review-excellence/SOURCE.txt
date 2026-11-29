@@ -1,0 +1,4 @@
+Skill: code-review-excellence
+Source: https://github.com/wshobson/agents/tree/c96b5f6552dba32e4492307493ee613581430715/plugins/developer-essentials/skills/code-review-excellence
+License: MIT
+License file: LICENSE.source (copied from the source repo at the pinned commit)

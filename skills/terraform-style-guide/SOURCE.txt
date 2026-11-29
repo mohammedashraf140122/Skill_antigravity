@@ -1,0 +1,4 @@
+Skill: terraform-style-guide
+Source: https://github.com/hashicorp/agent-skills/tree/5e30fa5c867ba6777c37e4206babfd08049c396f/plugins/terraform/skills/terraform-style-guide
+License: MPL-2.0
+License file: LICENSE.source (copied from the source repo at the pinned commit)

@@ -1,0 +1,16 @@
+anti-ui-slop
+brand
+canvas-design
+design-qa
+design-system
+design-system-patterns
+frontend-design
+interaction-design
+penpot-uiux-design
+premium-frontend-ui
+theme-factory
+ui-styling
+ui-ux-pro-max
+ux-researcher-designer
+visual-design-foundations
+web-design-reviewer

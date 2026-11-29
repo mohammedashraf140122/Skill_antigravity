@@ -1,0 +1,5 @@
+changelog-automation
+docx
+pdf
+pptx
+xlsx

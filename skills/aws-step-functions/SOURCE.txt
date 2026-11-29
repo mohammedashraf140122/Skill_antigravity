@@ -1,0 +1,4 @@
+Skill: aws-step-functions
+Source: https://github.com/awslabs/agent-plugins/tree/c829ec19d5d5524863f5b57b46dec41a67363c0a/plugins/aws-serverless/skills/aws-step-functions
+License: Apache-2.0
+License file: LICENSE.source (copied from the source repo at the pinned commit)

@@ -1,0 +1,4 @@
+Skill: prisma-client-api
+Source: https://github.com/prisma/skills/tree/a6f192959cf43b08aa330fe1ffca090267215812/prisma-client-api
+License: MIT
+License file: LICENSE.source (copied from the source repo at the pinned commit)

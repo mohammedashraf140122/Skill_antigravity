@@ -1,0 +1,4 @@
+Skill: anti-ui-slop
+Source: https://github.com/github/awesome-copilot/tree/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/skills/anti-ui-slop
+License: Apache-2.0
+License file: NOTICE (included in this folder)

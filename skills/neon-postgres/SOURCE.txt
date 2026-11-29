@@ -1,0 +1,4 @@
+Skill: neon-postgres
+Source: https://github.com/neondatabase/agent-skills/tree/d3601d9e1f9398b96a1ee25047bafba5f04199eb/plugins/neon-postgres/skills/neon-postgres
+License: Apache-2.0
+License file: LICENSE.source (copied from the source repo at the pinned commit)
