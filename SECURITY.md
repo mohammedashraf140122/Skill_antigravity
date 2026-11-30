@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please use [GitHub private vulnerability reporting](https://github.com/mohammedashraf140122/Skill_antigravity/security/advisories/new) to report a security issue in this repository. Do not open a public issue containing exploit details. If private reporting is unavailable, contact the maintainer through the email listed on the GitHub profile.
+Please use [GitHub private vulnerability reporting](https://github.com/mohammedashraf140122/gemini-antigravity-skills/security/advisories/new) to report a security issue in this repository. Do not open a public issue containing exploit details. If private reporting is unavailable, contact the maintainer through the email listed on the GitHub profile.
 
 For vulnerabilities in a vendored skill, also notify its original maintainers using the source repository in `ATTRIBUTION.md`.
 
