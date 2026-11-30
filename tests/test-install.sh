@@ -63,7 +63,8 @@ fi
 # The loader verifies the whole vendored set and supports indexed lookup.
 all_count="$(bash "$ROOT/router/load.sh" --all | wc -l | tr -d ' ')"
 [ "$all_count" -eq 192 ] || fail "expected 192 loader entries, got $all_count"
-bash "$ROOT/router/load.sh" --domain testing | grep -q '^## \[testing\]' || fail "domain lookup failed"
+testing_domain="$(bash "$ROOT/router/load.sh" --domain testing)" || fail "domain lookup failed"
+printf '%s\n' "$testing_domain" | grep '^## \[testing\]' >/dev/null || fail "domain lookup failed"
 if bash "$ROOT/router/load.sh" ../outside >/dev/null 2>&1; then
   fail "router accepted a path-like skill id"
 fi
