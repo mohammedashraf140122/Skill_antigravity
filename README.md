@@ -1,17 +1,17 @@
 # Gemini CLI & Antigravity Skills
 
-[![CI](https://github.com/mohammedashraf140122/Skill_antigravity/actions/workflows/ci.yml/badge.svg)](https://github.com/mohammedashraf140122/Skill_antigravity/actions/workflows/ci.yml)
+[![CI](https://github.com/mohammedashraf140122/gemini-antigravity-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/mohammedashraf140122/gemini-antigravity-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/mohammedashraf140122/Skill_antigravity)](https://github.com/mohammedashraf140122/Skill_antigravity/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/mohammedashraf140122/gemini-antigravity-skills)](https://github.com/mohammedashraf140122/gemini-antigravity-skills/stargazers)
 
 **192 curated agent skills plus a smart router** for Gemini CLI and Antigravity. Install the complete library in one step, or choose only the skills you need. Every skill is vendored in this repository; installers do not fetch code from the original skill authors' repositories.
 
 ## Install directly from GitHub
 
-Use the Skills CLI to install the library from GitHub without manually cloning the repository. This command installs the router and all 192 skills globally for Gemini CLI and Antigravity:
+Recommended: use the Skills CLI for a one-command global install from GitHub, with no manual clone. This installs the router and all 192 skills for Gemini CLI and Antigravity:
 
 ```powershell
-npx skills add mohammedashraf140122/Skill_antigravity --skill "*" -a gemini-cli -a antigravity -g -y
+npx skills add mohammedashraf140122/gemini-antigravity-skills --skill "*" -a gemini-cli -a antigravity -g -y
 ```
 
 To install only one skill, replace `"*"` with its ID, for example `react-expert`. Browse available IDs in the [full catalog](CATALOG.md). The CLI fetches this public repository for you; it does not download each skill's original upstream repository.
@@ -20,25 +20,25 @@ After installation, run `/skills reload` in either CLI or start a new conversati
 
 ## Install the complete repository
 
-Use the bundled Bash installer when you want its offline, project-scoped, bundle, or low-context `--smart` options.
+Alternative: use the bundled Bash installer only when you need its project-scoped, bundle, or low-context `--smart` options. Choose one installer for each skill and destination: using both globally creates duplicate copies, and the `.agents/skills` project location may take priority in some agents.
 
 ### Windows PowerShell
 
 Install [Git for Windows](https://git-scm.com/download/win), open PowerShell, and paste this one-liner. It downloads the public repository and runs its installer for both Gemini CLI and Antigravity:
 
 ```powershell
-$d=Join-Path $env:TEMP ("Skill_antigravity-"+[guid]::NewGuid().ToString("N")); git clone --depth 1 https://github.com/mohammedashraf140122/Skill_antigravity.git $d; if ($LASTEXITCODE -eq 0) { & "$env:ProgramFiles\Git\bin\bash.exe" "$d/install.sh" }
+$d=Join-Path $env:TEMP ("gemini-antigravity-skills-"+[guid]::NewGuid().ToString("N")); git clone --depth 1 https://github.com/mohammedashraf140122/gemini-antigravity-skills.git $d; if ($LASTEXITCODE -eq 0) { & "$env:ProgramFiles\Git\bin\bash.exe" "$d/install.sh" }
 ```
 
 ### macOS, Linux, or Git Bash
 
 ```bash
-git clone --depth 1 https://github.com/mohammedashraf140122/Skill_antigravity.git && cd Skill_antigravity && bash ./install.sh
+git clone --depth 1 https://github.com/mohammedashraf140122/gemini-antigravity-skills.git && cd gemini-antigravity-skills && bash ./install.sh
 ```
 
 The default install copies the smart router and all 192 skills into the user skill folders for both tools. In Gemini CLI, run `/skills reload` or open a new conversation. In Antigravity, open a new conversation or check **Customizations** in the app.
 
-The Skills CLI is the shortest option for installing directly from GitHub. The Bash installer below is useful for custom install modes. For an existing Bash installation, add `--force` to update the installed copies.
+Keep to one install method per scope. The Skills CLI is the recommended global route; use the Bash installer instead for custom modes. If you already installed with Bash, add `--force` when updating those copies.
 
 ## Explore the skills
 
